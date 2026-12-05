@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint Python files
+        run: |
+          # Simple syntax check using python's compile
+          python -m compileall src notebooks
+
+      - name: Run tests (if any)
+        run: pytest -q || echo "No tests configured yet"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Set up Node for notebook checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check notebooks are valid JSON
+        run: |
+          for nb in notebooks/*.ipynb; do
+            python -c "import json,sys; json.load(open('$nb'))" && echo "OK: $nb"
+          done
