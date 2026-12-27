@@ -24,8 +24,8 @@ jobs:
           # Simple syntax check using python's compile
           python -m compileall src notebooks
 
-      - name: Run tests (if any)
-        run: pytest -q || echo "No tests configured yet"
+      - name: Run tests
+        run: pytest -q
 
   build:
     runs-on: ubuntu-latest
