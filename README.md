@@ -1,6 +1,6 @@
 # Smart Money Labeling & Wallet Intelligence
 
-Label and analyze wallet-level skill metrics for cryptocurrency wallets using public on-chain data (Etherscan, Chainalysis, etc.). The pipeline:
+Label and analyze wallet-level skill metrics for cryptocurrency wallets using a synthetic trade fixture. The pipeline:
 
 - Extracts wallet activity from trade data (a synthetic sample is bundled)
 - Computes skill-level metrics: PnL, win rate, drawdown, Sharpe ratio
